@@ -2174,7 +2174,7 @@ namespace priv {
                                                 allocator_type *alloc) {
         assert(parent() == right->parent());
         assert(position() + 1 == right->position());
-        assert(right->count() >= count());
+        assert(right->count() < count());
         assert(to_move >= 1);
         assert(to_move <= right->count());
 
