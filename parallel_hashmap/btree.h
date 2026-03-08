@@ -2997,7 +2997,7 @@ namespace priv {
     void btree<P>::merge_nodes(node_type *left, node_type *right) {
         left->merge(right, mutable_allocator());
         if (right->leaf()) {
-            if (rightmost_ == right) rightmost_ = left;
+        
             delete_leaf_node(right);
         } else {
             delete_internal_node(right);
