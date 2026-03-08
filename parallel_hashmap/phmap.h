@@ -2145,11 +2145,11 @@ private:
         if (capacity_ == 0) {
             resize(1);
         } else if (size() <= CapacityToGrowth(capacity()) / 2) {
-            // Squash DELETED without growing if there is enough capacity.
-            drop_deletes_without_resize();
-        } else {
             // Otherwise grow the container.
             resize(capacity_ * 2 + 1);
+        } else {
+            // Squash DELETED without growing if there is enough capacity.
+            drop_deletes_without_resize();
         }
     }
 
