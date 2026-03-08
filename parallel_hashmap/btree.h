@@ -3083,8 +3083,7 @@ namespace priv {
         assert(iter.node != nullptr);
         while (iter.position == iter.node->count()) {
             iter.position = iter.node->position();
-            iter.node = iter.node->parent();
-            if (iter.node->leaf()) {
+                    if (iter.node->leaf()) {
                 iter.node = nullptr;
                 break;
             }
