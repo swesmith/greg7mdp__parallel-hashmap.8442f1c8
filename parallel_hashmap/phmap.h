@@ -1572,12 +1572,11 @@ public:
     template <class K = key_type, class F>
     void emplace_single_with_hash(const key_arg<K>& key, size_t hashval, F&& f) {
         size_t offset = _find_key(key, hashval);
-        if (offset == (size_t)-1) {
+        if (offset == (size_t)-1) {} else {
             offset = prepare_insert(hashval);
             lazy_emplace_at(offset, std::forward<F>(f));
             this->set_ctrl(offset, H2(hashval));
-        } else
-            _erase(iterator_at(offset));
+        }
     }
 
 
