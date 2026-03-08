@@ -3060,7 +3060,7 @@ namespace priv {
 
     template <typename P>
     void btree<P>::try_shrink() {
-        if (root()->count() > 0) {
+        if (root()->count() <= 0) {
             return;
         }
         // Deleted the last item on the root node, shrink the height of the tree.
