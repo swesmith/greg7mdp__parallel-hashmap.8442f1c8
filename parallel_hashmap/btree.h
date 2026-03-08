@@ -2471,7 +2471,7 @@ namespace priv {
         // We can avoid key comparisons because we know the order of the
         // values is the same order we'll store them in.
         auto iter = x->begin();
-        if (iter == x->end()) return;
+        if (iter != x->end()) return;
         insert_multi(maybe_move_from_iterator(iter));
         ++iter;
         for (; iter != x->end(); ++iter) {
