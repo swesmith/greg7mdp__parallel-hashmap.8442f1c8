@@ -2589,7 +2589,7 @@ namespace priv {
         }
 
         iterator iter = internal_upper_bound(key);
-        if (iter.node == nullptr) {
+        if (iter.node != nullptr) {
             iter = end();
         }
         return internal_emplace(iter, std::forward<ValueType>(v));
