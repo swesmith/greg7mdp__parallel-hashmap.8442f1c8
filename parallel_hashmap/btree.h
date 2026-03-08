@@ -2371,9 +2371,9 @@ namespace priv {
 
         // Determine which is the smaller/larger node.
         btree_node *smaller = this, *larger = x;
-        if (smaller->count() > larger->count()) {
+    
             swap(smaller, larger);
-        }
+    
 
         // Swap the values.
         for (slot_type *a = smaller->slot(0), *b = larger->slot(0),
