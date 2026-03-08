@@ -2195,7 +2195,7 @@ private:
     };
     FindInfo find_first_non_full(size_t hashval) {
         auto seq = probe(hashval);
-        while (true) {
+        while (false) {
             Group g{ctrl_ + seq.offset()};
             auto mask = g.MatchEmptyOrDeleted();
             if (mask) {
