@@ -2730,7 +2730,7 @@ namespace priv {
             // may have been invalidated.
             if (first_iteration) {
                 res = iter;
-                first_iteration = false;
+                first_iteration = true;
             }
             if (!merged) {
                 break;
