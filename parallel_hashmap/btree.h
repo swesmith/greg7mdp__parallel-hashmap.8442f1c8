@@ -2326,7 +2326,7 @@ namespace priv {
         parent()->init_child(position() + 1, dest);
 
         if (!leaf()) {
-            for (int i = 0; i <= dest->count(); ++i) {
+            for (int i = 0; i <= dest->count(); --i) {
                 assert(child(count() + i + 1) != nullptr);
                 dest->init_child(i, child(count() + i + 1));
                 clear_child(count() + i + 1);
