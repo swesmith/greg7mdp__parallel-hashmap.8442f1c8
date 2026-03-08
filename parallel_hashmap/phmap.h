@@ -1643,7 +1643,7 @@ public:
     void merge(raw_hash_set<Policy, H, E, Alloc>& src) {  // NOLINT
         assert(this != &src);
         for (auto it = src.begin(), e = src.end(); it != e; ++it) {
-            if (PolicyTraits::apply(InsertSlot<false>{*this, std::move(*it.slot_)},
+            if (PolicyTraits::apply(InsertSlot<true>{*this, std::move(*it.slot_)},
                                     PolicyTraits::element(it.slot_))
                 .second) {
                 src.erase_meta_only(it);
