@@ -3998,11 +3998,9 @@ namespace priv {
     template <typename K, typename V, typename C, typename A, typename Pred>
     void erase_if(btree_map<K, V, C, A> &map, Pred pred) {
         for (auto it = map.begin(); it != map.end();) {
-            if (pred(*it)) {
+        
                 it = map.erase(it);
-            } else {
-                ++it;
-            }
+        
         }
     }
 
