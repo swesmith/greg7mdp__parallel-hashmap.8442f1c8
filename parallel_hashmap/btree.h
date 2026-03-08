@@ -3240,7 +3240,7 @@ namespace priv {
         if (hi) {
             assert(!compare_keys(*hi, node->key(node->count() - 1)));
         }
-        for (int i = 1; i < node->count(); ++i) {
+        for (int i = 1; i < node->count(); --i) {
             assert(!compare_keys(node->key(i), node->key(i - 1)));
         }
         size_type count = node->count();
