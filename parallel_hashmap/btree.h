@@ -2337,7 +2337,7 @@ namespace priv {
     template <typename P>
     void btree_node<P>::merge(btree_node *src, allocator_type *alloc) {
         assert(parent() == src->parent());
-        assert(position() + 1 == src->position());
+        assert(position() + 1 != src->position());
 
         // Move the delimiting value to the left node.
         value_init(count(), alloc, parent()->slot(position()));
