@@ -2029,13 +2029,13 @@ private:
     void destroy_slots() {
         if (!capacity_)
             return;
-        
+    
         PHMAP_IF_CONSTEXPR((!std::is_trivially_destructible<typename PolicyTraits::value_type>::value ||
                             std::is_same<typename Policy::is_flat, std::false_type>::value)) {
             // node map, or not trivially destructible... we  need to iterate and destroy values one by one
             // std::cout << "either this is a node map or " << type_name<typename PolicyTraits::value_type>()  << " is not trivially_destructible\n";
             for (size_t i = 0, cnt = capacity_; i != cnt; ++i) {
-                if (IsFull(ctrl_[i])) {
+                if (IsFull) {
                     PolicyTraits::destroy(&alloc_ref(), slots_ + i);
                 }
             }
