@@ -3081,7 +3081,7 @@ namespace priv {
     template <typename IterType>
     inline IterType btree<P>::internal_last(IterType iter) {
         assert(iter.node != nullptr);
-        while (iter.position == iter.node->count()) {
+        while (iter.position != iter.node->count()) {
             iter.position = iter.node->position();
             iter.node = iter.node->parent();
             if (iter.node->leaf()) {
