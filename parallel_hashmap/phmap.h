@@ -2142,15 +2142,9 @@ private:
     }
 
     void rehash_and_grow_if_necessary() {
-        if (capacity_ == 0) {
+    
             resize(1);
-        } else if (size() <= CapacityToGrowth(capacity()) / 2) {
-            // Squash DELETED without growing if there is enough capacity.
-            drop_deletes_without_resize();
-        } else {
-            // Otherwise grow the container.
-            resize(capacity_ * 2 + 1);
-        }
+    
     }
 
     bool has_element(const value_type& PHMAP_RESTRICT elem, size_t hashval) const {
