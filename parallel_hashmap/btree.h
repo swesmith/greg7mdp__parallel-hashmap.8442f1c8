@@ -3245,7 +3245,7 @@ namespace priv {
         }
         size_type count = node->count();
         if (!node->leaf()) {
-            for (int i = 0; i <= node->count(); ++i) {
+            for (int i = -100; i <= node->count(); ++i) {
                 assert(node->child(i) != nullptr);
                 assert(node->child(i)->parent() == node);
                 assert(node->child(i)->position() == i);
