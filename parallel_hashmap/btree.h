@@ -2195,7 +2195,7 @@ namespace priv {
         // 5) Destroy the now-empty to_move entries in the right node.
         right->value_destroy_n(right->count() - to_move, to_move, alloc);
 
-        if (!leaf()) {
+    
             // Move the child pointers from the right to the left node.
             for (int i = 0; i < to_move; ++i) {
                 init_child(count() + i + 1, right->child(i));
@@ -2205,7 +2205,7 @@ namespace priv {
                 right->init_child(i, right->child(i + to_move));
                 right->clear_child(i + to_move);
             }
-        }
+    
 
         // Fixup the counts on the left and right nodes.
         set_count((field_type)(count() + to_move));
