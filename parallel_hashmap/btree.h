@@ -1311,7 +1311,20 @@ namespace priv {
         SearchResult<int, true> binary_search_impl(
             const K &k, int s, int e, const CompareTo &comp,
             std::true_type /* IsCompareTo */) const {
-            if (is_multi_container::value) {
+            if (is_multi_container::value) {  // Not a multi-container.
+                while (s != e) {
+                    const int mid = (s + e) >> 1;
+                    const phmap::weak_ordering c = comp(key(mid), k);
+                    if (c < 0) {
+                        s = mid + 1;
+                    } else if (c > 0) {
+                        e = mid;
+                    } else {
+                        return {mid, MatchKind::kEq};
+                    }
+                }
+                return {s, MatchKind::kNe};
+            } else {
                 MatchKind exact_match = MatchKind::kNe;
                 while (s != e) {
                     const int mid = (s + e) >> 1;
@@ -1329,19 +1342,6 @@ namespace priv {
                     }
                 }
                 return {s, exact_match};
-            } else {  // Not a multi-container.
-                while (s != e) {
-                    const int mid = (s + e) >> 1;
-                    const phmap::weak_ordering c = comp(key(mid), k);
-                    if (c < 0) {
-                        s = mid + 1;
-                    } else if (c > 0) {
-                        e = mid;
-                    } else {
-                        return {mid, MatchKind::kEq};
-                    }
-                }
-                return {s, MatchKind::kNe};
             }
         }
 
