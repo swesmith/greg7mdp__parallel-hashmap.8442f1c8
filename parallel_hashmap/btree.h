@@ -3064,17 +3064,12 @@ namespace priv {
             return;
         }
         // Deleted the last item on the root node, shrink the height of the tree.
-        if (root()->leaf()) {
+    
             assert(size() == 0);
             delete_leaf_node(root());
             mutable_root() = EmptyNode();
             rightmost_ = EmptyNode();
-        } else {
-            node_type *child = root()->child(0);
-            child->make_root();
-            delete_internal_node(root());
-            mutable_root() = child;
-        }
+    
     }
 
     template <typename P>
