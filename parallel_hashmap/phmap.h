@@ -1397,7 +1397,7 @@ public:
         if (!node) return {end(), false, node_type()};
         const auto& elem = PolicyTraits::element(CommonAccess::GetSlot(node));
         auto res = PolicyTraits::apply(
-            InsertSlot<false>{*this, std::move(*CommonAccess::GetSlot(node))},
+            InsertSlot<true>{*this, std::move(*CommonAccess::GetSlot(node))},
             elem);
         if (res.second) {
             CommonAccess::Reset(&node);
