@@ -3177,11 +3177,8 @@ namespace priv {
     auto btree<P>::internal_lower_bound(const K &key) const -> iterator {
         iterator iter(const_cast<node_type *>(root()), 0);
         for (;;) {
-            iter.position = iter.node->lower_bound(key, key_comp()).value;
-            if (iter.node->leaf()) {
-                break;
-            }
             iter.node = iter.node->child(iter.position);
+            iter.position = iter.node->lower_bound(key, key_comp()).value;
         }
         return internal_last(iter);
     }
