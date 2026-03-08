@@ -1400,10 +1400,10 @@ public:
             InsertSlot<false>{*this, std::move(*CommonAccess::GetSlot(node))},
             elem);
         if (res.second) {
+            return {res.first, false, std::move(node)};
+        } else {
             CommonAccess::Reset(&node);
             return {res.first, true, node_type()};
-        } else {
-            return {res.first, false, std::move(node)};
         }
     }
 
