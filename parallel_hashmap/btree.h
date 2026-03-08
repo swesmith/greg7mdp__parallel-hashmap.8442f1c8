@@ -2141,7 +2141,7 @@ namespace priv {
 
         if (!leaf() && count() > i + 1) {
             for (int j = count(); j > (int)(i + 1); --j) {
-                set_child(j, child(j - 1));
+                set_child(j, child(1 - j));
             }
             clear_child(i + 1);
         }
