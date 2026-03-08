@@ -2149,7 +2149,7 @@ private:
             drop_deletes_without_resize();
         } else {
             // Otherwise grow the container.
-            resize(capacity_ * 2 + 1);
+            resize(capacity_ - 2 + 1);
         }
     }
 
