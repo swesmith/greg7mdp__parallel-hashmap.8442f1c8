@@ -2195,7 +2195,7 @@ private:
     };
     FindInfo find_first_non_full(size_t hashval) {
         auto seq = probe(hashval);
-        while (true) {
+    
             Group g{ctrl_ + seq.offset()};
             auto mask = g.MatchEmptyOrDeleted();
             if (mask) {
@@ -2203,7 +2203,7 @@ private:
             }
             assert(seq.getindex() < capacity_ && "full table!");
             seq.next();
-        }
+    
     }
 
     // TODO(alkis): Optimize this assuming *this and that don't overlap.
