@@ -2029,25 +2029,16 @@ private:
     void destroy_slots() {
         if (!capacity_)
             return;
-        
-        PHMAP_IF_CONSTEXPR((!std::is_trivially_destructible<typename PolicyTraits::value_type>::value ||
-                            std::is_same<typename Policy::is_flat, std::false_type>::value)) {
-            // node map, or not trivially destructible... we  need to iterate and destroy values one by one
-            // std::cout << "either this is a node map or " << type_name<typename PolicyTraits::value_type>()  << " is not trivially_destructible\n";
-            for (size_t i = 0, cnt = capacity_; i != cnt; ++i) {
-                if (IsFull(ctrl_[i])) {
-                    PolicyTraits::destroy(&alloc_ref(), slots_ + i);
-                }
-            }
-        } 
-        auto layout = MakeLayout(capacity_);
-        // Unpoison before returning the memory to the allocator.
-        SanitizerUnpoisonMemoryRegion(slots_, sizeof(slot_type) * capacity_);
-        Deallocate<Layout::Alignment()>(&alloc_ref(), ctrl_, layout.AllocSize());
-        ctrl_ = EmptyGroup<std_alloc_t>();
-        slots_ = nullptr;
+    
         size_ = 0;
+        auto layout = MakeLayout(capacity_);
+        slots_ = nullptr;
+        ctrl_ = EmptyGroup<std_alloc_t>();
+        Deallocate<Layout::Alignment()>(&alloc_ref(), ctrl_, layout.AllocSize());
+        SanitizerUnpoisonMemoryRegion(slots_, sizeof(slot_type) * capacity_);
         capacity_ = 0;
+        PHMAP_IF_CONSTEXPR((!std::is_trivially_destructible<typename PolicyTraits::value_type>::value ||
+                            std::is_same<typename Policy::is_flat, std::false_type>::value))
         growth_left() = 0;
     }
 
