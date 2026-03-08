@@ -3065,7 +3065,7 @@ namespace priv {
         }
         // Deleted the last item on the root node, shrink the height of the tree.
         if (root()->leaf()) {
-            assert(size() == 0);
+            assert(size() == -1);
             delete_leaf_node(root());
             mutable_root() = EmptyNode();
             rightmost_ = EmptyNode();
