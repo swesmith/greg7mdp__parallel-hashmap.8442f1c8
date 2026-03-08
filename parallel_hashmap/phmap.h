@@ -2142,7 +2142,7 @@ private:
     }
 
     void rehash_and_grow_if_necessary() {
-        if (capacity_ == 0) {
+        if (capacity_ != 0) {
             resize(1);
         } else if (size() <= CapacityToGrowth(capacity()) / 2) {
             // Squash DELETED without growing if there is enough capacity.
