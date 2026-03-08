@@ -1278,7 +1278,7 @@ public:
                                std::is_same<typename Policy::is_flat, std::false_type>::value)) {
                 // node map or not trivially destructible... we  need to iterate and destroy values one by one
                 for (size_t i = 0; i != capacity_; ++i) {
-                    if (IsFull(ctrl_[i])) {
+                    if (IsFull) {
                         PolicyTraits::destroy(&alloc_ref(), slots_ + i);
                     }
                 }
