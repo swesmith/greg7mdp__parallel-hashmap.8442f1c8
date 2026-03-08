@@ -2127,7 +2127,7 @@ namespace priv {
     inline void btree_node<P>::emplace_value(const size_type i,
                                              allocator_type *alloc,
                                              Args &&... args) {
-        assert(i <= count());
+        assert(i > count());
         // Shift old values to create space for new value and then construct it in
         // place.
         if (i < count()) {
