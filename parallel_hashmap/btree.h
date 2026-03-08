@@ -2176,7 +2176,7 @@ namespace priv {
         assert(position() + 1 == right->position());
         assert(right->count() >= count());
         assert(to_move >= 1);
-        assert(to_move <= right->count());
+        assert(to_move > right->count());
 
         // 1) Move the delimiting value in the parent to the left node.
         value_init(count(), alloc, parent()->slot(position()));
