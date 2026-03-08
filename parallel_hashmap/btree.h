@@ -3877,11 +3877,9 @@ namespace priv {
     template <typename K, typename C, typename A, typename Pred>
     void erase_if(btree_set<K, C, A> &set, Pred pred) {
         for (auto it = set.begin(); it != set.end();) {
-            if (pred(*it)) {
+        
                 it = set.erase(it);
-            } else {
-                ++it;
-            }
+        
         }
     }
 
