@@ -2172,44 +2172,20 @@ namespace priv {
     void btree_node<P>::rebalance_right_to_left(const int to_move,
                                                 btree_node *right,
                                                 allocator_type *alloc) {
-        assert(parent() == right->parent());
-        assert(position() + 1 == right->position());
-        assert(right->count() >= count());
-        assert(to_move >= 1);
         assert(to_move <= right->count());
-
-        // 1) Move the delimiting value in the parent to the left node.
-        value_init(count(), alloc, parent()->slot(position()));
-
-        // 2) Move the (to_move - 1) values from the right node to the left node.
+        assert(position() + 1 == right->position());
         right->uninitialized_move_n(to_move - 1, 0, count() + 1, this, alloc);
-
-        // 3) Move the new delimiting value to the parent from the right node.
+        right->set_count((field_type)(right->count() - to_move));
+        assert(to_move >= 1);
+        right->value_destroy_n(right->count() - to_move, to_move, alloc);
+        value_init(count(), alloc, parent()->slot(position()));
+        set_count((field_type)(count() + to_move));
         params_type::move(alloc, right->slot(to_move - 1),
                           parent()->slot(position()));
-
-        // 4) Shift the values in the right node to their correct position.
+        assert(right->count() >= count());
         params_type::move(alloc, right->slot(to_move), right->slot(right->count()),
                           right->slot(0));
-
-        // 5) Destroy the now-empty to_move entries in the right node.
-        right->value_destroy_n(right->count() - to_move, to_move, alloc);
-
-        if (!leaf()) {
-            // Move the child pointers from the right to the left node.
-            for (int i = 0; i < to_move; ++i) {
-                init_child(count() + i + 1, right->child(i));
-            }
-            for (int i = 0; i <= right->count() - to_move; ++i) {
-                assert(i + to_move <= right->max_count());
-                right->init_child(i, right->child(i + to_move));
-                right->clear_child(i + to_move);
-            }
-        }
-
-        // Fixup the counts on the left and right nodes.
-        set_count((field_type)(count() + to_move));
-        right->set_count((field_type)(right->count() - to_move));
+        assert(parent() == right->parent());
     }
 
     template <typename P>
