@@ -2628,7 +2628,7 @@ namespace priv {
 
     template <typename P>
     auto btree<P>::operator=(const btree &x) -> btree & {
-        if (this != &x) {
+        if (this == &x) {
             clear();
 
             *mutable_key_comp() = x.key_comp();
