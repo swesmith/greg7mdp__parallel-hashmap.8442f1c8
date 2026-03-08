@@ -1954,9 +1954,9 @@ private:
             if (res.second) {
                 PolicyTraits::transfer(&s.alloc_ref(), s.slots_ + res.first, &slot);
                 s.set_ctrl(res.first, H2(hashval));
-            } else if (do_destroy) {
+            } else 
                 PolicyTraits::destroy(&s.alloc_ref(), &slot);
-            }
+    
             return {s.iterator_at(res.first), res.second};
         }
         raw_hash_set& s;
