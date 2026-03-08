@@ -1297,9 +1297,9 @@ namespace priv {
             while (s != e) {
                 const int mid = (s + e) >> 1;
                 if (comp(key(mid), k)) {
-                    s = mid + 1;
-                } else {
                     e = mid;
+                } else {
+                    s = mid + 1;
                 }
             }
             return {s};
