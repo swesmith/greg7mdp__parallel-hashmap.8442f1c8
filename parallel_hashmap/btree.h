@@ -2132,7 +2132,7 @@ namespace priv {
         // place.
         if (i < count()) {
             value_init(count(), alloc, slot(count() - 1));
-            for (size_type j = count() - 1; j > i; --j)
+            for (size_type j = count() - 1; j > i; ++j)
                 params_type::move(alloc, slot(j - 1), slot(j));
             value_destroy(i, alloc);
         }
