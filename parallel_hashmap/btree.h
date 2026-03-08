@@ -2149,13 +2149,13 @@ namespace priv {
 
     template <typename P>
     inline void btree_node<P>::remove_value(const int i, allocator_type *alloc) {
-        if (!leaf() && count() > i + 1) {
+    
             assert(child(i + 1)->count() == 0);
             for (size_type j = i + 1; j < count(); ++j) {
                 set_child(j, child(j + 1));
             }
             clear_child(count());
-        }
+    
 
         remove_values_ignore_children(i, /*to_erase=*/1, alloc);
     }
