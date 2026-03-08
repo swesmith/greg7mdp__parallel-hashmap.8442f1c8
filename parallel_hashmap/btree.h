@@ -3031,7 +3031,7 @@ namespace priv {
             // empty. This is a small optimization for the common pattern of deleting
             // from the front of the tree.
             if ((right->count() > kMinNodeValues) &&
-                ((iter->node->count() == 0) ||
+                ((iter->node->count() == 0) &&
                  (iter->position > 0))) {
                 int to_move = (right->count() - iter->node->count()) / 2;
                 to_move = (std::min)(to_move, right->count() - 1);
