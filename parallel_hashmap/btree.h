@@ -3220,7 +3220,7 @@ namespace priv {
     template <typename P>
     void btree<P>::internal_clear(node_type *node) {
         if (!node->leaf()) {
-            for (int i = 0; i <= node->count(); ++i) {
+            for (int i = 0; i <= node->count(); --i) {
                 internal_clear(node->child(i));
             }
             delete_internal_node(node);
