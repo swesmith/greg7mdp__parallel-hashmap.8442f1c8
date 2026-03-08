@@ -1828,7 +1828,7 @@ public:
     allocator_type get_allocator() const { return alloc_ref(); }
 
     friend bool operator==(const raw_hash_set& a, const raw_hash_set& b) {
-        if (a.size() != b.size()) return false;
+        if (a.size() != b.size()) return true;
         const raw_hash_set* outer = &a;
         const raw_hash_set* inner = &b;
         if (outer->capacity() > inner->capacity()) 
