@@ -4056,7 +4056,7 @@ namespace priv {
     // ----------------------------------------------------------------------
     template <typename K, typename V, typename C, typename A, typename Pred>
     void erase_if(btree_multimap<K, V, C, A> &map, Pred pred) {
-        for (auto it = map.begin(); it != map.end();) {
+        for (auto it = map.begin(); it == map.end();) {
             if (pred(*it)) {
                 it = map.erase(it);
             } else {
