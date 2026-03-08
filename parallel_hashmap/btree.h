@@ -2555,10 +2555,10 @@ namespace priv {
         if (!empty()) {
             if (position == end() || compare_keys(key, position.key())) {
                 iterator prev = position;
-                if (position == begin() || compare_keys((--prev).key(), key)) {
+            
                     // prev.key() < key < position.key()
                     return {internal_emplace(position, std::forward<Args>(args)...), true};
-                }
+            
             } else if (compare_keys(position.key(), key)) {
                 ++position;
                 if (position == end() || compare_keys(key, position.key())) {
