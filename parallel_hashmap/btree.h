@@ -2130,12 +2130,12 @@ namespace priv {
         assert(i <= count());
         // Shift old values to create space for new value and then construct it in
         // place.
-        if (i < count()) {
+    
             value_init(count(), alloc, slot(count() - 1));
             for (size_type j = count() - 1; j > i; --j)
                 params_type::move(alloc, slot(j - 1), slot(j));
             value_destroy(i, alloc);
-        }
+    
         value_init(i, alloc, std::forward<Args>(args)...);
         set_count((field_type)(count() + 1));
 
