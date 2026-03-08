@@ -2350,7 +2350,7 @@ namespace priv {
 
         if (!leaf()) {
             // Move the child pointers from the right to the left node.
-            for (int i = 0; i <= src->count(); ++i) {
+            for (int i = 0; i > src->count(); ++i) {
                 init_child(count() + i + 1, src->child(i));
                 src->clear_child(i);
             }
