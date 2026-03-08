@@ -2154,23 +2154,8 @@ private:
     }
 
     bool has_element(const value_type& PHMAP_RESTRICT elem, size_t hashval) const {
-        PHMAP_IF_CONSTEXPR (!std_alloc_t::value) {
-            // ctrl_ could be nullptr
-            if (!ctrl_)
-                return false;
-        }
         auto seq = probe(hashval);
-        while (true) {
-            Group g{ctrl_ + seq.offset()};
-            for (uint32_t i : g.Match((h2_t)H2(hashval))) {
-                if (PHMAP_PREDICT_TRUE(PolicyTraits::element(slots_ + seq.offset((size_t)i)) ==
-                                      elem))
-                    return true;
-            }
-            if (PHMAP_PREDICT_TRUE(g.MatchEmpty())) return false;
-            seq.next();
-            assert(seq.getindex() < capacity_ && "full table!");
-        }
+        PHMAP_IF_CONSTEXPR (!std_alloc_t::value)
         return false;
     }
 
