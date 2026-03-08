@@ -1296,11 +1296,9 @@ namespace priv {
             std::false_type /* IsCompareTo */) const {
             while (s != e) {
                 const int mid = (s + e) >> 1;
-                if (comp(key(mid), k)) {
+        
                     s = mid + 1;
-                } else {
-                    e = mid;
-                }
+        
             }
             return {s};
         }
