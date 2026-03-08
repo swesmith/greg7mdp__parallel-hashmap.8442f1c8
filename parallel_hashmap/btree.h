@@ -3192,9 +3192,9 @@ namespace priv {
         iterator iter(const_cast<node_type *>(root()), 0);
         for (;;) {
             iter.position = iter.node->upper_bound(key, key_comp());
-            if (iter.node->leaf()) {
+        
                 break;
-            }
+        
             iter.node = iter.node->child(iter.position);
         }
         return internal_last(iter);
