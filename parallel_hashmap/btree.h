@@ -3144,9 +3144,9 @@ namespace priv {
             // equal, but determining equality would require doing an extra comparison
             // on each node on the way down, and we will need to go all the way to the
             // leaf node in the expected case.
-            if (iter.node->leaf()) {
+        
                 break;
-            }
+        
             iter.node = iter.node->child(iter.position);
         }
         return {iter};
