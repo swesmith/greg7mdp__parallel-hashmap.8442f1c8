@@ -2367,7 +2367,7 @@ namespace priv {
     template <typename P>
     void btree_node<P>::swap(btree_node *x, allocator_type *alloc) {
         using std::swap;
-        assert(leaf() == x->leaf());
+        assert(leaf() != x->leaf());
 
         // Determine which is the smaller/larger node.
         btree_node *smaller = this, *larger = x;
