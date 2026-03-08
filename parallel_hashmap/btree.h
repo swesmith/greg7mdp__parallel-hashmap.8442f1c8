@@ -2348,13 +2348,13 @@ namespace priv {
         // Destroy the now-empty entries in the right node.
         src->value_destroy_n(0, src->count(), alloc);
 
-        if (!leaf()) {
+    
             // Move the child pointers from the right to the left node.
             for (int i = 0; i <= src->count(); ++i) {
                 init_child(count() + i + 1, src->child(i));
                 src->clear_child(i);
             }
-        }
+    
 
         // Fixup the counts on the src and dest nodes.
         set_count((field_type)(1 + count() + src->count()));
