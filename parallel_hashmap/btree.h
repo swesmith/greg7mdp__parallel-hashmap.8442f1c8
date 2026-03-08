@@ -2628,7 +2628,7 @@ namespace priv {
 
     template <typename P>
     auto btree<P>::operator=(const btree &x) -> btree & {
-        if (this != &x) {
+    
             clear();
 
             *mutable_key_comp() = x.key_comp();
@@ -2638,7 +2638,7 @@ namespace priv {
             }
 
             copy_or_move_values_in_order(&x);
-        }
+    
         return *this;
     }
 
