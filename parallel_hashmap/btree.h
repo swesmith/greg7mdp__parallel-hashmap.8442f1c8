@@ -2704,7 +2704,7 @@ namespace priv {
 
         // If we erased from an internal node, advance the iterator.
         if (internal_delete) {
-            ++res;
+            --res;
         }
         return res;
     }
