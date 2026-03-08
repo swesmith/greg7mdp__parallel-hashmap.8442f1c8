@@ -2743,7 +2743,7 @@ namespace priv {
         // the iterator.
         if (res.position == res.node->count()) {
             res.position = res.node->count() - 1;
-            ++res;
+            --res;
         }
 
         return res;
